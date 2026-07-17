@@ -99,13 +99,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
       icon: Youtube,
     },
   ].filter(
-    (
-      social,
-    ): social is {
-      label: string;
-      href: string;
-      icon: React.ElementType;
-    } => Boolean(social.href),
+    (social): social is typeof social & { href: string } => Boolean(social.href),
   );
 
   const scrollToTop = () => {
